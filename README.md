@@ -1,4 +1,4 @@
-# ITSC 3155 — Team 18 Final Project
+# ITSC 3155 - Team 18 Final Project
 
 **Project:** Online Restaurant Ordering System (OROS)  
 **Course:** ITSC 3155-001, Fall 2026  
@@ -8,9 +8,9 @@ This repository started from the professor's [official FinalProject code skeleto
 
 ## Project deliverables
 
-- [Part 1 — Requirements Analysis and User Stories](part-1/) contains the product backlog, user stories, and shared Sheets links.
-- [Part 2 — Software and Database Design](part-2/) contains the three-diagram PDF, database design notes, and links to the implementation and verification steps.
-- [Part 3 — Final Product](part-3/) lists upcoming deliverables.
+- [Part 1 - Requirements Analysis and User Stories](part-1/) contains the product backlog, user stories, and shared Sheets links.
+- [Part 2 - Software and Database Design](part-2/) contains the three-diagram PDF, database design notes, and links to the implementation and verification steps.
+- [Part 3 - Final Product](part-3/) maps sprint tasks to endpoints and includes demo setup.
 
 ## Clone the project
 
@@ -47,7 +47,7 @@ Run in MySQL:
 CREATE DATABASE IF NOT EXISTS sandwich_maker_api;
 ```
 
-The *unmodified instructor skeleton* expects the development connection in `api/dependencies/config.py`: `localhost:3306`, user `root`, password `rootroot`, schema `sandwich_maker_api`. These are sample local settings, **not production credentials**. If your local MySQL details differ, configure them privately; do not commit your own passwords to Git.
+Configure the connection with the `OROS_DB_HOST`, `OROS_DB_PORT`, `OROS_DB_USER`, `OROS_DB_PASSWORD`, and `OROS_DB_NAME` environment variables. Defaults are localhost, 3306, root, an empty password, and sandwich_maker_api. Keep your local password out of Git.
 
 ## Run the API and test
 
@@ -55,7 +55,7 @@ The *unmodified instructor skeleton* expects the development connection in `api/
 uvicorn api.main:app --reload
 ```
 
-Then open http://127.0.0.1:8000/docs to try the API. The sample includes `/orders/` and `/orderdetails/` routes.
+Then open http://127.0.0.1:8000/docs to try the API. Run `python part-3/seed_demo.py` once against an empty demo schema for sample data.
 
 In another terminal with the virtual environment activated:
 
@@ -67,9 +67,9 @@ A [GitHub Actions smoke test](.github/workflows/ci.yml) also starts a disposable
 
 ## Project planning
 
-See [requirements traceability](docs/REQUIREMENTS_TRACEABILITY.md) for all eight staff and seven customer functionality questions. The shared Drive submissions are mirrored in [Product Backlog](part-1/PRODUCT_BACKLOG.md) and [User Stories](part-1/USER_STORIES.md) (13 entries each). The previously expanded 28-item GitHub plans remain separately in [draft backlog](docs/planning-drafts/EXPANDED_PRODUCT_BACKLOG.md) and [draft stories](docs/planning-drafts/EXPANDED_USER_STORIES.md). See [final-project assignment guide](docs/FINAL_PROJECT_GUIDE.md). Sprint assignments need review: the Drive backlog uses sprint numbers 1–5, but the rubric requires planning for two sprints.
+See [requirements traceability](docs/REQUIREMENTS_TRACEABILITY.md) for all eight staff and seven customer functionality questions. The shared Drive submissions are mirrored in [Product Backlog](part-1/PRODUCT_BACKLOG.md) and [User Stories](part-1/USER_STORIES.md) (13 entries each). The previously expanded 28-item GitHub plans remain separately in [draft backlog](docs/planning-drafts/EXPANDED_PRODUCT_BACKLOG.md) and [draft stories](docs/planning-drafts/EXPANDED_USER_STORIES.md). See [final-project assignment guide](docs/FINAL_PROJECT_GUIDE.md). Sprint assignments need review: the Drive backlog uses sprint numbers 1-5, but the rubric requires planning for two sprints.
 
-**Important:** The starter skeleton is not the completed restaurant API. The backlog and user stories describe work the group still needs to implement.
+The [Part 3 task map](part-3/#two-sprint-task-and-endpoint-map) connects the team's existing story IDs to the implemented API.
 
 ## November 2026 TA submission corrections
 
@@ -90,7 +90,7 @@ The Google Sheets are the group's shared submission-facing documents; the primar
 
 ## Group setup
 
-The repository owner should invite group members, the professor and TAs at **Settings → Collaborators and teams → Add people**, using the GitHub usernames supplied by the course. Invited members must accept their invitations. Each member should clone the repository and make their own commits.
+The repository owner should invite group members, the professor and TAs at **Settings  Collaborators and teams  Add people**, using the GitHub usernames supplied by the course. Invited members must accept their invitations. Each member should clone the repository and make their own commits.
 
 Use conventional commit messages, such as `feat: add menu CRUD`, `test: cover guest orders`, and `docs: clarify API examples`.
 
