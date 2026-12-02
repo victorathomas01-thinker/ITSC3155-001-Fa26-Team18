@@ -2,6 +2,16 @@
 
 ## Start the demo
 
+On Windows with MySQL Server and the Python dependencies installed, run `powershell -ExecutionPolicy Bypass -File .\Start-Demo.ps1` from the repo root. This starts a private localhost MySQL instance, loads the examples on first launch and starts Swagger. Press Enter in that window when the demo is done.
+
+## Submission files
+
+- [Sprint backlog](Team18_Sprint_Backlog.xlsx) and reviews for [Sprint 1](Team18_Sprint_1_Review.docx) and [Sprint 2](Team18_Sprint_2_Review.docx)
+- [Updated product backlog](Team18_Product_Backlog.xlsx) and [user stories](Team18_User_Stories.xlsx)
+- [User manual](Team18_OROS_User_Manual.pdf) and [technical document](Team18_OROS_Technical_Document.pdf)
+
+## Manual setup
+
 Use a fresh MySQL schema. Set `OROS_DB_NAME`, `OROS_DB_USER`, and `OROS_DB_PASSWORD` for your local installation. Optional overrides are `OROS_DB_HOST` and `OROS_DB_PORT`. Install with `python -m pip install -r requirements.txt`, start with `uvicorn api.main:app`, then open [Swagger](http://127.0.0.1:8000/docs).
 
 Run `python part-3/seed_demo.py` once against an empty demo schema. It prints IDs and tracking numbers and creates takeout and delivery orders, menu items, inventory, payments, a promotion, and a review. Run `python -m pytest -q` from the repo root for the sample and workflow checks. Reports take UTC calendar dates.
