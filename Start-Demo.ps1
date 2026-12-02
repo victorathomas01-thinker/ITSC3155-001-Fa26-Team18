@@ -1,5 +1,5 @@
 param(
-    [string]$Python = "py",
+    [string]$Python = "",
     [int]$DatabasePort = 33318
 )
 
@@ -8,6 +8,10 @@ Set-Location $PSScriptRoot
 $mysql = Get-ChildItem "$env:ProgramFiles\MySQL" -Recurse -Filter mysqld.exe |
     Select-Object -First 1
 if (-not $mysql) { throw "Install MySQL Server before starting OROS." }
+if (-not $Python) {
+    $localPython = Join-Path $PSScriptRoot ".venv\Scripts\python.exe"
+    $Python = if (Test-Path $localPython) { $localPython } else { "py" }
+}
 $pythonExe = (Get-Command $Python).Source
 $data = Join-Path $PSScriptRoot ".oros-demo-db"
 $firstRun = -not (Test-Path (Join-Path $data "mysql"))
@@ -27,7 +31,25 @@ $mysqlArgs = @("--no-defaults", ('--datadir="{0}"' -f $data), "--port=$DatabaseP
 $server = Start-Process $mysql.FullName -ArgumentList $mysqlArgs -WindowStyle Hidden -PassThru
 $api = $null
 try {
-    & $pythonExe -c "import time, pymysql; exec('for attempt in range(30):\n try:\n  db=pymysql.connect(host=\'127.0.0.1\',port=$DatabasePort,user=\'root\',connect_timeout=1)\n  break\n except pymysql.MySQLError:\n  if attempt == 29: raise\n  time.sleep(1)'); db.cursor().execute('CREATE DATABASE IF NOT EXISTS oros_demo'); db.close()"
+    @'
+import os
+import time
+
+import pymysql
+
+for attempt in range(15):
+    try:
+        db = pymysql.connect(host="127.0.0.1", port=int(os.environ["OROS_DB_PORT"]),
+                             user="root", connect_timeout=1)
+        break
+    except pymysql.MySQLError:
+        if attempt == 14:
+            raise
+        time.sleep(1)
+with db:
+    with db.cursor() as cursor:
+        cursor.execute("CREATE DATABASE IF NOT EXISTS oros_demo")
+'@ | & $pythonExe -
     if ($LASTEXITCODE) { throw "Could not connect to the local demo database." }
     $api = Start-Process $pythonExe -ArgumentList @("-m", "uvicorn", "api.main:app", "--host", "127.0.0.1", "--port", "8000") -WindowStyle Hidden -PassThru
     $ready = $false
@@ -40,7 +62,8 @@ try {
         } catch { Start-Sleep -Seconds 1 }
     }
     if (-not $ready) { throw "Swagger did not respond." }
-    if ($firstRun) {
+    $menu = Invoke-RestMethod http://127.0.0.1:8000/menu/
+    if ($menu.Count -eq 0) {
         & $pythonExe part-3/seed_demo.py
         if ($LASTEXITCODE) { throw "Demo seed failed." }
     }
