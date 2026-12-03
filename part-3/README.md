@@ -47,3 +47,7 @@ The earlier location finder story (13) remains deferred. Inventory and payments 
 - **3:45-4:35:** Explain reserving a shared ingredient consistently, calculating totals on the server and validating reviews against purchased dishes. Show the pytest result and wrap up.
 
 Record with all group members on camera, then upload the finished recording to the repo. Add the recording link here for the submission.
+Martha did not have a working webcam at the time of recording.
+
+Demo Recording: https://drive.google.com/file/d/1s8rNQh4-phGV2yfG1cQsnIiAiStKyHnY/view?usp=drive_link
+
